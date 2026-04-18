@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>C.X.YLab - 原创钩花产品目录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .intro {
+            background: white;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .intro h2 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .intro p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 15px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        
+        .product-card:active {
+            transform: scale(0.98);
+        }
+        
+        .product-card img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .product-info {
+            padding: 12px;
+        }
+        
+        .product-name {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        
+        .product-tag {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #666;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        
+        .contact-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 12px 20px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+        
+        .contact-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .btn-wechat {
+            background: #07c160;
+            color: white;
+        }
+        
+        .btn-call {
+            background: #576b95;
+            color: white;
+        }
+        
+        .footer-info {
+            background: white;
+            margin: 15px;
+            margin-bottom: 90px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .footer-info h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-icon {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .en-section {
+            background: #f8f9fa;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .en-section h4 {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .en-section p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>C.X.YLab</h1>
+        <p>原创钩花 · 手工精制 · 批发直供</p>
+    </div>
+    
+    <div class="intro">
+        <h2>🏭 工厂直供</h2>
+        <p>广州沙河广场实体档口，专注原创钩花全品项产品。支持二批、外贸订单，品质稳定，价格实惠。欢迎实地看样！</p>
+    </div>
+    
+    <div class="products">
+        <div class="product-card">
+            <img src="images/product01.png" alt="镂空披肩">
+            <div class="product-info">
+                <div class="product-name">镂空披肩</div>
+                <span class="product-tag">手工钩织</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product02.png" alt="镂空背心">
+            <div class="product-info">
+                <div class="product-name">镂空背心</div>
+                <span class="product-tag">设计款</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product03.png" alt="镂空开衫">
+            <div class="product-info">
+                <div class="product-name">镂空开衫</div>
+                <span class="product-tag">百搭款</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product04.png" alt="镂空长袖">
+            <div class="product-info">
+                <div class="product-name">镂空长袖上衣</div>
+                <span class="product-tag">精致款</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product05.png" alt="粉色短袖">
+            <div class="product-info">
+                <div class="product-name">粉色镂空短袖</div>
+                <span class="product-tag">少女风</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product06.png" alt="花纹短袖">
+            <div class="product-info">
+                <div class="product-name">花纹镂空短袖</div>
+                <span class="product-tag">精致款</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product07.png" alt="米色短袖">
+            <div class="product-info">
+                <div class="product-name">米色花纹短袖</div>
+                <span class="product-tag">气质款</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product08.png" alt="花纹长袖">
+            <div class="product-info">
+                <div class="product-name">花纹镂空长袖</div>
+                <span class="product-tag">优雅款</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product09.png" alt="无袖上衣">
+            <div class="product-info">
+                <div class="product-name">镂空无袖上衣</div>
+                <span class="product-tag">清爽款</span>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="images/product10.png" alt="精致短袖">
+            <div class="product-info">
+                <div class="product-name">精致花纹短袖</div>
+                <span class="product-tag">热销款</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="en-section">
+        <h4>For International Buyers</h4>
+        <p>Handmade crochet products, factory direct. Wholesale & OEM available. Quality guaranteed, competitive pricing. Contact us via WhatsApp for catalog and pricing.</p>
+    </div>
+    
+    <div class="footer-info">
+        <h3>📍 联系我们</h3>
+        <div class="info-item">
+            <span class="info-icon">👤</span>
+            <span>联系人：李莉</span>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">📱</span>
+            <span>电话：18707226786</span>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">📍</span>
+            <span>地址：广州沙河广场三楼C103</span>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">💬</span>
+            <span>微信：同手机号</span>
+        </div>
+    </div>
+    
+    <div class="contact-bar">
+        <a href="weixin://" class="contact-btn btn-wechat">
+            💬 加微信
+        </a>
+        <a href="tel:18707226786" class="contact-btn btn-call">
+            📞 打电话
+        </a>
+    </div>
+</body>
+</html>
